@@ -22,6 +22,7 @@ class SudokuGenerator:
 	Return:
 	None
     '''
+    # Initializes the board dimensions, cell-removal count, and empty 2D board.
     def __init__(self, row_length, removed_cells):
         pass
 
@@ -31,6 +32,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: list[list]
     '''
+    # Returns the board as a 2D list of ints.
     def get_board(self):
         pass
 
@@ -41,6 +43,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
+    # Prints the current board to the console for debugging.
     def print_board(self):
         pass
 
@@ -54,6 +57,7 @@ class SudokuGenerator:
 	
 	Return: boolean
     '''
+    # Returns True if num is not already present in the given row.
     def valid_in_row(self, row, num):
         pass
 
@@ -67,6 +71,7 @@ class SudokuGenerator:
 	
 	Return: boolean
     '''
+    # Returns True if num is not already present in the given column.
     def valid_in_col(self, col, num):
         pass
 
@@ -82,6 +87,7 @@ class SudokuGenerator:
 
 	Return: boolean
     '''
+    # Returns True if num is not already present in the box at (row_start, col_start).
     def valid_in_box(self, row_start, col_start, num):
         pass
     
@@ -95,6 +101,7 @@ class SudokuGenerator:
 
 	Return: boolean
     '''
+    # Returns True if num may be placed at (row, col) per row, column, and box rules.
     def is_valid(self, row, col, num):
         pass
 
@@ -108,6 +115,7 @@ class SudokuGenerator:
 
 	Return: None
     '''
+    # Fills the 3x3 box at (row_start, col_start) with a random permutation of digits.
     def fill_box(self, row_start, col_start):
         pass
     
@@ -118,6 +126,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
+    # Fills the three independent boxes along the main diagonal.
     def fill_diagonal(self):
         pass
 
@@ -133,6 +142,7 @@ class SudokuGenerator:
 	Return:
 	boolean (whether or not we could solve the board)
     '''
+    # Recursively backtracks to fill every remaining cell; returns whether it succeeded.
     def fill_remaining(self, row, col):
         if (col >= self.row_length and row < self.row_length - 1):
             row += 1
@@ -168,6 +178,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
+    # Builds a complete solution via fill_diagonal followed by fill_remaining.
     def fill_values(self):
         self.fill_diagonal()
         self.fill_remaining(0, self.box_length)
@@ -184,6 +195,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
+    # Blanks out removed_cells distinct filled cells by setting them to 0.
     def remove_cells(self):
         pass
 
@@ -202,6 +214,7 @@ removed is the number of cells to clear (set to 0)
 
 Return: list[list] (a 2D Python list to represent the board)
 '''
+# Creates a solved board of the given size and returns it with `removed` cells cleared.
 def generate_sudoku(size, removed):
     sudoku = SudokuGenerator(size, removed)
     sudoku.fill_values()
